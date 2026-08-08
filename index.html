@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restream</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #07070b;
+  color: white;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.app {
+  max-width: 1100px;
+  margin: auto;
+  min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  background: rgba(7,7,11,.92);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #22222b;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.logoIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#7137ff,#ff4d8d,#ff8743);
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.headerButtons {
+  display: flex;
+  gap: 10px;
+}
+
+.iconButton {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #171720;
+  color: white;
+}
+
+/* LAYOUT */
+
+.layout {
+  display: grid;
+  grid-template-columns: 210px 1fr 250px;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  position: sticky;
+  top: 90px;
+  height: fit-content;
+}
+
+.navButton {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 5px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #aaa;
+  text-align: left;
+  font-size: 15px;
+}
+
+.navButton:hover,
+.navButton.active {
+  background: #181521;
+  color: white;
+}
+
+.createButton {
+  width: 100%;
+  margin-top: 15px;
+  padding: 14px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(90deg,#7137ff,#ff4d8d);
+  color: white;
+  font-weight: bold;
+}
+
+/* MAIN */
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.pageTitle {
+  font-size: 25px;
+  margin-bottom: 18px;
+}
+
+/* STORIES */
+
+.stories {
+  display: flex;
+  gap: 13px;
+  overflow-x: auto;
+  padding-bottom: 18px;
+}
+
+.story {
+  min-width: 65px;
+  text-align: center;
+  font-size: 11px;
+  color: #aaa;
+}
+
+.storyAvatar {
+  width: 58px;
+  height: 58px;
+  margin: auto auto 6px;
+  padding: 3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#7438ff,#ff4d8d,#ff9b3d);
+}
+
+.storyAvatar div {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #222;
+  font-size: 22px;
+}
+
+/* POST */
+
+.post {
+  background: #101017;
+  border: 1px solid #22222b;
+  border-radius: 18px;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.postHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#7538ff,#ff4d8d);
+}
+
+.username {
+  font-weight: bold;
+}
+
+.time {
+  color: #777;
+  font-size: 12px;
+}
+
+.postText {
+  padding: 0 15px 14px;
+  line-height: 1.5;
+}
+
+.postImage {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  background: linear-gradient(135deg,#35217c,#d94b9c,#ff8a48);
+  display: grid;
+  place-items: center;
+  font-size: 70px;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px;
+  border-top: 1px solid #22222b;
+}
+
+.action {
+  background: transparent;
+  border: 0;
+  color: #aaa;
+}
+
+.action:hover {
+  color: white;
+}
+
+.liked {
+  color: #ff4d73 !important;
+}
+
+/* RIGHT */
+
+.card {
+  background: #101017;
+  border: 1px solid #22222b;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  margin-bottom: 15px;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.follow {
+  border: 0;
+  border-radius: 10px;
+  padding: 7px 12px;
+  background: white;
+  color: black;
+  font-weight: bold;
+}
+
+/* EXPLORE */
+
+.search {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #292934;
+  border-radius: 13px;
+  background: #111119;
+  color: white;
+  margin-bottom: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 5px;
+}
+
+.gridItem {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+  background: linear-gradient(135deg,#38237b,#ff4d8d,#ff9b43);
+}
+
+/* CREATE */
+
+.createBox {
+  background: #101017;
+  border: 1px solid #252530;
+  border-radius: 18px;
+  padding: 20px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  background: #0b0b10;
+  color: white;
+  border: 1px solid #292934;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.postButton {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(90deg,#7137ff,#ff4d8d);
+  color: white;
+  font-weight: bold;
+}
+
+/* PROFILE */
+
+.profileHeader {
+  background: #101017;
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+  border: 1px solid #22222b;
+}
+
+.profileAvatar {
+  width: 90px;
+  height: 90px;
+  margin: auto auto 15px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  background: linear-gradient(135deg,#7137ff,#ff4d8d);
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  margin: 20px 0;
+}
+
+.stats strong {
+  display: block;
+  font-size: 20px;
+}
+
+/* MOBILE NAV */
+
+.mobileNav {
+  display: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding-bottom: 80px;
+  }
+
+  .sidebar,
+  .rightbar {
+    display: none;
+  }
+
+  .mobileNav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    height: 65px;
+    background: #0d0d13;
+    border-top: 1px solid #292934;
+    justify-content: space-around;
+    align-items: center;
+  }
+
+  .mobileNav button {
+    background: none;
+    border: 0;
+    color: #888;
+    font-size: 11px;
+  }
+
+  .mobileNav button.active {
+    color: #a46cff;
+  }
+
+  .mobileNav .plus {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#7137ff,#ff4d8d);
+    color: white;
+    font-size: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+  <div class="logo">
+    <div class="logoIcon">R</div>
+    Restream
+  </div>
+
+  <div class="headerButtons">
+    <button class="iconButton">🔔</button>
+    <button class="iconButton">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+
+<!-- LEFT NAV -->
+
+<aside class="sidebar">
+
+<button class="navButton active" onclick="showPage('home',this)">🏠 Home</button>
+<button class="navButton" onclick="showPage('explore',this)">🔍 Explore</button>
+<button class="navButton" onclick="showPage('messages',this)">💬 Messages</button>
+<button class="navButton" onclick="showPage('notifications',this)">🔔 Notifications</button>
+<button class="navButton" onclick="showPage('profile',this)">👤 Profile</button>
+
+<button class="createButton" onclick="showPage('create')">
+＋ Create Post
+</button>
+
+</aside>
+
+<!-- MAIN -->
+
+<main>
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+<h1 class="pageTitle">Home</h1>
+
+<div class="stories">
+
+<div class="story">
+<div class="storyAvatar"><div>😊</div></div>
+You
+</div>
+
+<div class="story">
+<div class="storyAvatar"><div>🔥</div></div>
+Alex
+</div>
+
+<div class="story">
+<div class="storyAvatar"><div>🎨</div></div>
+Maya
+</div>
+
+<div class="story">
+<div class="storyAvatar"><div>🎮</div></div>
+Jay
+</div>
+
+<div class="story">
+<div class="storyAvatar"><div>🌎</div></div>
+Sara
+</div>
+
+</div>
+
+<div class="post">
+
+<div class="postHeader">
+<div class="avatar">🌟</div>
+<div>
+<div class="username">Liam Parker</div>
+<div class="time">2 hours ago</div>
+</div>
+</div>
+
+<div class="postText">
+Sunset today was incredible! 🌅✨
+<br>
+#nature #photography #restream
+</div>
+
+<div class="postImage">🌄</div>
+
+<div class="actions">
+
+<button class="action" onclick="likePost(this)">♡ <span>1.2K</span></button>
+
+<button class="action">💬 128</button>
+
+<button class="action" onclick="restream(this)">🔁 <span>321</span></button>
+
+<button class="action">🔖</button>
+
+</div>
+</div>
+
+<div class="post">
+
+<div class="postHeader">
+<div class="avatar">🎨</div>
+<div>
+<div class="username">Maya Art</div>
+<div class="time">3 hours ago</div>
+</div>
+</div>
+
+<div class="postText">
+Just finished my latest digital artwork! 💜
+</div>
+
+<div class="postImage">🎨</div>
+
+<div class="actions">
+
+<button class="action" onclick="likePost(this)">♡ <span>854</span></button>
+
+<button class="action">💬 74</button>
+
+<button class="action" onclick="restream(this)">🔁 <span>119</span></button>
+
+<button class="action">🔖</button>
+
+</div>
+</div>
+
+</section>
+
+<!-- EXPLORE -->
+
+<section id="explore" class="page">
+
+<h1 class="pageTitle">Explore</h1>
+
+<input class="search" placeholder="🔍 Search Restream">
+
+<div class="grid">
+<div class="gridItem">🌄</div>
+<div class="gridItem">🎨</div>
+<div class="gridItem">🎮</div>
+<div class="gridItem">🎵</div>
+<div class="gridItem">📸</div>
+<div class="gridItem">🌌</div>
+<div class="gridItem">🐶</div>
+<div class="gridItem">🍕</div>
+<div class="gridItem">🚀</div>
+</div>
+
+</section>
+
+<!-- CREATE -->
+
+<section id="create" class="page">
+
+<h1 class="pageTitle">Create Post</h1>
+
+<div class="createBox">
+
+<h2>What's on your mind?</h2>
+
+<textarea id="postText" placeholder="Share something with Restream..."></textarea>
+
+<button class="postButton" onclick="createPost()">
+Post
+</button>
+
+</div>
+
+</section>
+
+<!-- MESSAGES -->
+
+<section id="messages" class="page">
+
+<h1 class="pageTitle">Messages</h1>
+
+<div class="card">
+<h3>💬 Conversations</h3>
+
+<div class="person">
+<span>🌟 Alex Morgan</span>
+<span>2m</span>
+</div>
+
+<div class="person">
+<span>🎨 Sara Art</span>
+<span>10m</span>
+</div>
+
+<div class="person">
+<span>🎮 John Lee</span>
+<span>1h</span>
+</div>
+
+</div>
+
+</section>
+
+<!-- NOTIFICATIONS -->
+
+<section id="notifications" class="page">
+
+<h1 class="pageTitle">Notifications</h1>
+
+<div class="card">
+
+<p>❤️ Alex Morgan liked your post.</p>
+<br>
+<p>💬 Sara commented on your post.</p>
+<br>
+<p>🔁 John Restreamed your post.</p>
+<br>
+<p>👤 Meera started following you.</p>
+
+</div>
+
+</section>
+
+<!-- PROFILE -->
+
+<section id="profile" class="page">
+
+<h1 class="pageTitle">Profile</h1>
+
+<div class="profileHeader">
+
+<div class="profileAvatar">😊</div>
+
+<h2>Your Restream Profile</h2>
+
+<p style="color:#999;margin-top:8px;">
+@yourusername
+</p>
+
+<div class="stats">
+
+<div>
+<strong>12</strong>
+Posts
+</div>
+
+<div>
+<strong>240</strong>
+Followers
+</div>
+
+<div>
+<strong>180</strong>
+Following
+</div>
+
+</div>
+
+<button class="follow">Edit Profile</button>
+
+</div>
+
+</section>
+
+</main>
+
+<!-- RIGHT -->
+
+<aside class="rightbar">
+
+<div class="card">
+
+<h3>Suggested for you</h3>
+
+<div class="person">
+<span>🎮 Alex</span>
+<button class="follow">Follow</button>
+</div>
+
+<div class="person">
+<span>🎨 Maya</span>
+<button class="follow">Follow</button>
+</div>
+
+<div class="person">
+<span>🎵 Sara</span>
+<button class="follow">Follow</button>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>🔥 Trending</h3>
+
+<p>#Restream</p>
+<br>
+<p>#Gaming</p>
+<br>
+<p>#Art</p>
+<br>
+<p>#Music</p>
+
+</div>
+
+</aside>
+
+</div>
+
+<!-- MOBILE NAV -->
+
+<nav class="mobileNav">
+
+<button class="active" onclick="showPage('home',this)">
+🏠<br>Home
+</button>
+
+<button onclick="showPage('explore',this)">
+🔍<br>Explore
+</button>
+
+<button class="plus" onclick="showPage('create',this)">
++
+</button>
+
+<button onclick="showPage('messages',this)">
+💬<br>Messages
+</button>
+
+<button onclick="showPage('profile',this)">
+👤<br>Profile
+</button>
+
+</nav>
+
+</div>
+
+<script>
+
+function showPage(pageId, button) {
+
+document.querySelectorAll(".page").forEach(page => {
+page.classList.remove("active");
+});
+
+document.getElementById(pageId).classList.add("active");
+
+document.querySelectorAll(".navButton").forEach(btn => {
+btn.classList.remove("active");
+});
+
+if(button) {
+button.classList.add("active");
+}
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+function likePost(button) {
+
+button.classList.toggle("liked");
+
+let number = button.querySelector("span");
+
+let value = parseInt(number.textContent.replace("K","")) || 0;
+
+if(button.classList.contains("liked")) {
+number.textContent = (value + 1) + "K";
+button.innerHTML = "♥ <span>" + number.textContent + "</span>";
+} else {
+number.textContent = Math.max(0,value - 1) + "K";
+button.innerHTML = "♡ <span>" + number.textContent + "</span>";
+}
+
+}
+
+function restream(button) {
+
+let number = button.querySelector("span");
+
+let value = parseInt(number.textContent);
+
+value++;
+
+number.textContent = value;
+
+button.style.color = "#9d6cff";
+
+}
+
+function createPost() {
+
+let text = document.getElementById("postText").value.trim();
+
+if(!text) {
+alert("Write something first!");
+return;
+}
+
+alert("🎉 Your Restream post was created!");
+
+document.getElementById("postText").value = "";
+
+showPage("home");
+
+}
+
+</script>
+
+</body>
+</html>
