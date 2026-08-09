@@ -863,6 +863,32 @@
       );
 
     console.log("Restream connected to Supabase!");
+    <div id="connection-status"
+     style="position:fixed;bottom:20px;right:20px;
+            padding:10px 15px;border-radius:10px;
+            background:#222;color:white;z-index:9999;">
+  🔄 Connecting...
+</div>
+
+<script>
+async function testSupabase() {
+  const status = document.getElementById("connection-status");
+
+  const { error } = await supabaseClient
+    .from("profiles")
+    .select("id")
+    .limit(1);
+
+  if (error) {
+    status.textContent = "🔴 Not connected";
+    console.error(error);
+  } else {
+    status.textContent = "🟢 Connected to Restream!";
+  }
+}
+
+testSupabase();
+</script>
   </script>
 </body>
 
